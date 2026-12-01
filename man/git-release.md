@@ -58,7 +58,9 @@ git-release(1) -- Commit, tag and push changes to the repository
 
   [--] hook arguments...
 
-  The arguments listed after "--" separator will be passed to pre/post-release hook following the `tagname`.
+  The arguments listed after the "--" separator will be passed to the pre-release and post-release hooks after the `tagname`.
+  Each argument is passed separately, so spaces and wildcard characters are preserved. Specify exactly one `tagname` or
+  `--semver`; additional positional arguments are not accepted.
 
 ## EXAMPLES
 
