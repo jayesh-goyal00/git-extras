@@ -29,4 +29,7 @@ setup() {
 	assert_output --partial 'WIP on main'
 	run cat file
 	assert_output 'a'
+
+	run cat untracked
+	assert_output 'new'
 }
