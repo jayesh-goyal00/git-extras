@@ -22,7 +22,18 @@ EOF
 }
 
 @test "reports a failed GitHub fork request without contacting GitHub" {
+	before_branch="$(git branch --show-current)"
+	before_remotes="$(git remote -v)"
+	printf '%s\n' 'arguments: git fork https://github.com/upstream/project.git (stdin: test-user)'
 	run bash -c 'printf "test-user\n" | git fork https://github.com/upstream/project.git'
+	printf 'exit status: %s\n' "$status"
 	assert_failure
-	assert_output --partial 'fork failed'
+	assert_output --partial 'fork failed; check the repository URL, token, and access'
+
+	after_branch="$(git branch --show-current)"
+	after_remotes="$(git remote -v)"
+	printf 'branch before: %s; branch after: %s\n' "$before_branch" "$after_branch"
+	printf 'remotes before: %s; remotes after: %s\n' "$before_remotes" "$after_remotes"
+	[ "$before_branch" = "$after_branch" ]
+	[ "$before_remotes" = "$after_remotes" ]
 }
