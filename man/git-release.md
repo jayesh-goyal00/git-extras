@@ -56,6 +56,8 @@ git-release(1) -- Commit, tag and push changes to the repository
 
   Create a tag, annotated and signed with the given key.
 
+  Use either `-s` or `-u`, not both.
+
   [--] hook arguments...
 
   The arguments listed after the "--" separator will be passed to the pre-release and post-release hooks after the `tagname`.
