@@ -17,16 +17,24 @@ setup() {
 }
 
 @test "appends stamps and replaces only the matching identifier" {
+	printf '%s\n' 'arguments: git stamp Issue FOO-123'
 	run git stamp Issue FOO-123
+	printf 'exit status: %s\n' "$status"
 	assert_success
 
+	printf '%s\n' 'arguments: git stamp Review https://reviews.example.test/456'
 	run git stamp Review https://reviews.example.test/456
 	assert_success
 
+	before_message="$(git log -1 --pretty=%B)"
+	printf 'message before replacement: %s\n' "$before_message"
+	printf '%s\n' 'arguments: git stamp --replace issue BAR-456'
 	run git stamp --replace issue BAR-456
+	printf 'exit status: %s\n' "$status"
 	assert_success
 
 	run git log -1 --pretty=%B
+	printf 'message after replacement: %s\n' "$output"
 	assert_output "$(printf 'Fix timezone bug\n\nReview https://reviews.example.test/456\n\nissue BAR-456')"
 }
 
